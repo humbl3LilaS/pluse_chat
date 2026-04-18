@@ -1,0 +1,16 @@
+import createApp from "@/util/create-app";
+import { configureOpenApi } from "@/util/open-api";
+import ssoRouter from "./routes/sso/sso.index";
+
+const app = createApp();
+
+configureOpenApi(app);
+
+const routes = [ssoRouter] as const;
+
+routes.forEach((route) => {
+  app.route("/api/v0", route);
+});
+
+export type AppType = (typeof routes)[number];
+export default app;

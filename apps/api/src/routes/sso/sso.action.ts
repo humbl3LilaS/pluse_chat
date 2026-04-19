@@ -2,7 +2,7 @@ import type { VTSignUpSchema } from "@repo/validators/src/sso";
 import type { TActionResponse } from "@/types/util.types";
 import { DrizzleQueryError } from "drizzle-orm";
 import { db } from "@/db/drizzle";
-import { users } from "@/db/schema";
+import { userDetails } from "@/db/schema";
 import { HttpStatus } from "@/types/util.types";
 import { hashPassword } from "@/utils/password";
 
@@ -13,10 +13,8 @@ export const signUp = async (
     const hashedPassword = await hashPassword(payload.password);
 
     const [data] = await db
-      .insert(users)
+      .insert(userDetails)
       .values({
-        email: payload.email,
-        name: payload.name,
         age: payload.age,
         password: hashedPassword,
       })

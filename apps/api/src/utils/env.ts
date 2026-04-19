@@ -21,6 +21,9 @@ const EnvSchema = z.object({
   DATABASE_URL: z.string(),
   JWT_SECRET: z.string().optional(),
   SALT_ROUND: z.coerce.number().positive(),
+  BETTER_AUTH_SECRET: z.string(),
+  BETTER_AUTH_URL: z.string(),
+  BASE_URL: z.string(),
 });
 
 type TEnv = z.infer<typeof EnvSchema>;

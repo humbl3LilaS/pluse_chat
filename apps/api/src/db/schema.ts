@@ -1,11 +1,7 @@
-import { integer, pgTable, uuid, varchar } from "drizzle-orm/pg-core";
-import { UserRole } from "./enum";
+import { integer, pgTable, text, uuid } from "drizzle-orm/pg-core";
 
-export const users = pgTable("users", {
+export const userDetails = pgTable("userDetails", {
   id: uuid().defaultRandom().primaryKey(),
-  name: varchar({ length: 255 }).notNull(),
-  password: varchar({ length: 255 }).notNull(),
   age: integer().notNull(),
-  role: UserRole("user_role").default("CASHIER").notNull(),
-  email: varchar({ length: 255 }).notNull().unique(),
+  bio: text(),
 });

@@ -11,6 +11,9 @@
     "db:studio": "bunx drizzle-kit studio",
     "db:test_migrate": "cross-env ENV=test bun run db:migrate"
   },
+  "exports": {
+    "./src/utils/hono-client": "./src/utils/hono-client.ts"
+  },
   "dependencies": {
     "@hono/swagger-ui": "^0.6.1",
     "@hono/zod-openapi": "^1.3.0",

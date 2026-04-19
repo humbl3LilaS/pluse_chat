@@ -1,13 +1,13 @@
 import { createRoute } from "@hono/zod-openapi";
 import { signInSchema, signUpSchema } from "@repo/validators/src/sso";
-import { z } from "@repo/validators/src/util/zod";
+import { z } from "@repo/validators/src/utils/zod";
 import { HttpStatus } from "@/types/util.types";
 import {
   createSuccessResponse,
   createValidationErrorSchema,
   failedResponse,
   jsonContent,
-} from "@/util/open-api";
+} from "@/utils/open-api";
 
 const tags = ["SSO"];
 

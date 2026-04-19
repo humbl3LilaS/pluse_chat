@@ -1,6 +1,6 @@
-import type { ZodError } from "@repo/validators/src/util/zod";
+import type { ZodError } from "@repo/validators/src/utils/zod";
 import path from "node:path";
-import { z } from "@repo/validators/src/util/zod";
+import { z } from "@repo/validators/src/utils/zod";
 import { config } from "dotenv";
 import { expand } from "dotenv-expand";
 

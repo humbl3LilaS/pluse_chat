@@ -1,4 +1,4 @@
-import { createRouter } from "@/util/create-app";
+import { createRouter } from "@/utils/create-app";
 
 import * as handlers from "./sso.handlers";
 import * as routes from "./sso.routes";

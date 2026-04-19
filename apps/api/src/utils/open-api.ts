@@ -1,8 +1,8 @@
-import type { ZodObject } from "@repo/validators/src/util/zod";
+import type { ZodObject } from "@repo/validators/src/utils/zod";
 import type { AppOpenApi } from "@/types/app.types";
 import type { ZodIssue, ZodSchema } from "@/types/util.types";
 import { swaggerUI } from "@hono/swagger-ui";
-import { z as honoZod } from "@repo/validators/src/util/hono-zod";
+import { z as honoZod } from "@repo/validators/src/utils/hono-zod";
 import { Scalar } from "@scalar/hono-api-reference";
 import packageJSON from "../../package.json";
 

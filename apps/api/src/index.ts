@@ -1,5 +1,5 @@
-import createApp from "@/util/create-app";
-import { configureOpenApi } from "@/util/open-api";
+import createApp from "@/utils/create-app";
+import { configureOpenApi } from "@/utils/open-api";
 import ssoRouter from "./routes/sso/sso.index";
 
 const app = createApp();

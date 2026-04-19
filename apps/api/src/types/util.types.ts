@@ -1,4 +1,4 @@
-import type { z as honoZod } from "@repo/validators/src/util/hono-zod";
+import type { z as honoZod } from "@repo/validators/src/utils/hono-zod";
 
 export const HttpStatus = {
   OK: 200,
@@ -26,8 +26,8 @@ export type TActionResponse<
   S extends keyof ActionStatusMap<T> = keyof ActionStatusMap<T>,
 > = Promise<{ [K in S]: { status: K } & ActionStatusMap<T>[K] }[S]>;
 
-export type ZodSchema
-  = | honoZod.ZodUnion
-    | honoZod.ZodObject<any, any>
-    | honoZod.ZodArray<honoZod.ZodObject<any, any>>;
+export type ZodSchema =
+  | honoZod.ZodUnion
+  | honoZod.ZodObject<any, any>
+  | honoZod.ZodArray<honoZod.ZodObject<any, any>>;
 export type ZodIssue = honoZod.ZodIssue;

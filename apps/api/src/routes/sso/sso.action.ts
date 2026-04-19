@@ -4,7 +4,7 @@ import { DrizzleQueryError } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { users } from "@/db/schema";
 import { HttpStatus } from "@/types/util.types";
-import { hashPassword } from "@/util/password";
+import { hashPassword } from "@/utils/password";
 
 export const signUp = async (
   payload: VTSignUpSchema,
@@ -39,13 +39,12 @@ export const signUp = async (
       status: HttpStatus.Created,
       data: "Success",
     };
-  }
-  catch (error) {
+  } catch (error) {
     if (error instanceof DrizzleQueryError) {
       if (
-        error.cause
-        && "code" in error.cause
-        && error.cause.code === "23505"
+        error.cause &&
+        "code" in error.cause &&
+        error.cause.code === "23505"
       ) {
         return {
           status: 400,

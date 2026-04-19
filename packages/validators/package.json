@@ -8,8 +8,8 @@
   },
   "exports": {
     "./src/sso": "./src/sso/index.ts",
-    "./src/util/zod": "./src/util/zod.ts",
-    "./src/util/hono-zod": "./src/util/hono-zod.ts"
+    "./src/utils/zod": "./src/utils/zod.ts",
+    "./src/utils/hono-zod": "./src/utils/hono-zod.ts"
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.3.0",

@@ -1,6 +1,6 @@
 import type { Schema } from "hono";
 import type { AppBindings, AppOpenAPI } from "@/types/app.types";
-import { OpenAPIHono } from "@repo/validators/src/util/hono-zod";
+import { OpenAPIHono } from "@repo/validators/src/utils/hono-zod";
 import { HttpStatus } from "@/types/util.types";
 import { cPinoLogger } from "./pino-logger";
 

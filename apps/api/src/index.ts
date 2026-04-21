@@ -7,7 +7,17 @@ import env from "./utils/env";
 
 const app = createApp();
 
-configureOpenApi(app);
+app.use(
+  "/api/auth/*",
+  cors({
+    origin: [env.FRONTEND_URL, env.BETTER_AUTH_URL], // replace with your origin
+    allowHeaders: ["Content-Type", "Authorization"],
+    allowMethods: ["POST", "GET", "OPTIONS"],
+    exposeHeaders: ["Content-Length"],
+    maxAge: 600,
+    credentials: true,
+  }),
+);
 
 app.use("*", async (c, next) => {
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
@@ -24,29 +34,15 @@ app.use("*", async (c, next) => {
   await next();
 });
 
-app.on(["POST", "GET"], "/api/auth/*", (c) => {
-  return auth.handler(c.req.raw);
-});
+configureOpenApi(app);
+
+app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 
 const routes = [ssoRouter] as const;
 
 routes.forEach((route) => {
   app.route("/api/v0", route);
 });
-
-app.use(
-  "/api/auth/*",
-  cors({
-    origin: env.BETTER_AUTH_URL,
-    allowHeaders: ["Content-Type", "Authorization"],
-    allowMethods: ["POST", "GET", "OPTIONS"],
-    exposeHeaders: ["Content-Length"],
-    maxAge: 600,
-    credentials: true,
-  }),
-);
-
-app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 
 export type AppType = (typeof routes)[number];
 export default app;

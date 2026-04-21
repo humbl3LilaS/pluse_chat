@@ -1,6 +1,6 @@
 import z from "zod";
 
-const password = z
+export const password = z
   .string()
   .min(8, { message: "Password must be at least 8 characters long" })
   .regex(/[A-Z]/, {
@@ -21,9 +21,6 @@ export const signUpSchema = z.object({
     .string()
     .min(5, { message: "Username must be al least 5 characters long" }),
   email: z.email({ message: "Email is required" }),
-  age: z.int().positive().min(13, {
-    message: "You must be at least 13 years old to use our services",
-  }),
   password,
 });
 

@@ -9,38 +9,73 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SsoRouteRouteImport } from './routes/sso/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SsoSignUpRouteImport } from './routes/sso/sign-up'
+import { Route as SsoSignInRouteImport } from './routes/sso/sign-in'
 
+const SsoRouteRoute = SsoRouteRouteImport.update({
+  id: '/sso',
+  path: '/sso',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SsoSignUpRoute = SsoSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => SsoRouteRoute,
+} as any)
+const SsoSignInRoute = SsoSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => SsoRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sso': typeof SsoRouteRouteWithChildren
+  '/sso/sign-in': typeof SsoSignInRoute
+  '/sso/sign-up': typeof SsoSignUpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sso': typeof SsoRouteRouteWithChildren
+  '/sso/sign-in': typeof SsoSignInRoute
+  '/sso/sign-up': typeof SsoSignUpRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sso': typeof SsoRouteRouteWithChildren
+  '/sso/sign-in': typeof SsoSignInRoute
+  '/sso/sign-up': typeof SsoSignUpRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/sso' | '/sso/sign-in' | '/sso/sign-up'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/sso' | '/sso/sign-in' | '/sso/sign-up'
+  id: '__root__' | '/' | '/sso' | '/sso/sign-in' | '/sso/sign-up'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SsoRouteRoute: typeof SsoRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sso': {
+      id: '/sso'
+      path: '/sso'
+      fullPath: '/sso'
+      preLoaderRoute: typeof SsoRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +83,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sso/sign-up': {
+      id: '/sso/sign-up'
+      path: '/sign-up'
+      fullPath: '/sso/sign-up'
+      preLoaderRoute: typeof SsoSignUpRouteImport
+      parentRoute: typeof SsoRouteRoute
+    }
+    '/sso/sign-in': {
+      id: '/sso/sign-in'
+      path: '/sign-in'
+      fullPath: '/sso/sign-in'
+      preLoaderRoute: typeof SsoSignInRouteImport
+      parentRoute: typeof SsoRouteRoute
+    }
   }
 }
 
+interface SsoRouteRouteChildren {
+  SsoSignInRoute: typeof SsoSignInRoute
+  SsoSignUpRoute: typeof SsoSignUpRoute
+}
+
+const SsoRouteRouteChildren: SsoRouteRouteChildren = {
+  SsoSignInRoute: SsoSignInRoute,
+  SsoSignUpRoute: SsoSignUpRoute,
+}
+
+const SsoRouteRouteWithChildren = SsoRouteRoute._addFileChildren(
+  SsoRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SsoRouteRoute: SsoRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
